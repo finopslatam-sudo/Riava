@@ -120,6 +120,20 @@ const LEADS_NAV = [
   },
 ]
 
+const OUTREACH_NAV = [
+  {
+    href: 'http://localhost:5555',
+    label: 'Sellbird',
+    external: true,
+    icon: (
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <line x1="22" y1="2" x2="11" y2="13" />
+        <polygon points="22,2 15,22 11,13 2,9" />
+      </svg>
+    ),
+  },
+]
+
 const WHATSAPP_NAV = [
   {
     href: '/dashboard/whatsapp',
@@ -216,6 +230,47 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               </Link>
             )
           })}
+
+          {/* Outreach IA */}
+          <div className="mt-4 mb-1 px-3">
+            <p className="text-xs font-semibold uppercase tracking-widest" style={{ color: 'rgba(0,229,255,0.35)' }}>
+              Outreach IA
+            </p>
+          </div>
+          <div className="divider-tron mx-3 mb-1" />
+          {OUTREACH_NAV.map(item => (
+            <a
+              key={item.href}
+              href={item.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all"
+              style={{
+                color: 'rgba(224,247,255,0.5)',
+                background: 'transparent',
+                border: '1px solid transparent',
+                textDecoration: 'none',
+              }}
+              onMouseEnter={e => {
+                e.currentTarget.style.color = '#00e5ff'
+                e.currentTarget.style.background = 'rgba(0,229,255,0.08)'
+                e.currentTarget.style.border = '1px solid rgba(0,229,255,0.2)'
+              }}
+              onMouseLeave={e => {
+                e.currentTarget.style.color = 'rgba(224,247,255,0.5)'
+                e.currentTarget.style.background = 'transparent'
+                e.currentTarget.style.border = '1px solid transparent'
+              }}
+            >
+              <span style={{ color: 'rgba(0,229,255,0.4)' }}>{item.icon}</span>
+              {item.label}
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ marginLeft: 'auto', opacity: 0.4 }}>
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                <polyline points="15,3 21,3 21,9" />
+                <line x1="10" y1="14" x2="21" y2="3" />
+              </svg>
+            </a>
+          ))}
 
           {/* WhatsApp IA */}
           <div className="mt-4 mb-1 px-3">
